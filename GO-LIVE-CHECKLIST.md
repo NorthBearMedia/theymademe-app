@@ -16,8 +16,9 @@ one was disabled), and the landing page now points at it. What remains is
 - [ ] **Add the webhook** (the one JotForm step the API cannot do): open
       https://www.jotform.com/build/262143774553056/settings → Integrations →
       Webhooks → add:
-      `https://theymademe.co.uk/api/form-submission?token=7c72fb1541043668fe9564de555702d0c3abff46d2b7964b`
-      (this exact token is also referenced in §2 — the two must match).
+      `https://theymademe.co.uk/api/form-submission?token=<INTAKE_SECRET>`
+      (the token is the `INTAKE_SECRET` value in the server's `.env`; never commit it.
+      It was rotated on 28 Nov 2026 because the previous value was published here).
 - [ ] **Recommended — collect payment inside the form**: add a JotForm
       **Stripe payment field** tied to the package question, so payment and
       family details arrive together (kills the pay-without-submitting /
@@ -34,9 +35,9 @@ one was disabled), and the landing page now points at it. What remains is
       "Email not configured".
 - [ ] **SESSION_SECRET** — set a strong random value. The app now refuses to
       boot in production with the default.
-- [ ] **INTAKE_SECRET** — set to
-      `7c72fb1541043668fe9564de555702d0c3abff46d2b7964b`
-      (the exact value already baked into the webhook URL in §1).
+- [ ] **INTAKE_SECRET** — a long random value (e.g. `openssl rand -hex 24`),
+      set only in the server `.env` and in the JotForm webhook URL in §1.
+      Never commit it.
 - [ ] **FamilySearch PRODUCTION** (currently defaults to beta):
       `FS_AUTH_URL=https://ident.familysearch.org/cis-web/oauth2/v3/authorization`
       `FS_TOKEN_URL=https://ident.familysearch.org/cis-web/oauth2/v3/token`
