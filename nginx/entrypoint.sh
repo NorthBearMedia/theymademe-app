@@ -27,5 +27,21 @@ else
     ) &
 fi
 
+# Certbot runs in its own container and renews the certificate files on disk,
+# but nginx keeps serving the old certificate from memory until it reloads.
+# Reload every 6 hours so a renewed certificate goes live within hours of
+# renewal, weeks before the old one expires. A reload is graceful (no dropped
+# connections), and nginx keeps its running config if the new one is invalid.
+(
+    while true; do
+        sleep 21600
+        if nginx -t >/dev/null 2>&1; then
+            nginx -s reload && echo "Periodic reload: any renewed certificate is now live."
+        else
+            echo "Periodic reload skipped: nginx config test failed."
+        fi
+    done
+) &
+
 # Run the default nginx entrypoint
 exec /docker-entrypoint.sh "$@"
